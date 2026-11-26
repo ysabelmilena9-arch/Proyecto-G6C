@@ -200,17 +200,25 @@
             formulas: ['Futuro: VF = VP(1 + i)<sup>n</sup>', 'Presente: VP = VF / (1 + i)<sup>n</sup>'],
             examples: [
                 {
-                    title: 'Ejemplo 1: Ecuación de valor compuesto',
-                    data: 'Deudas: $3.000 hoy y $2.000 en el mes 2. Pago conocido: $2.000 hoy. Tasa i = 2% mensual. FF: mes 3.',
-                    plan: 'Trasladar todo al mes 3: X = 3.000(1,02)^3 + 2.000(1,02) - 2.000(1,02)^3.',
-                    result: 'Pago X en el mes 3 = $3.101,21 (≈ $3.101).'
+                    title: 'Ejemplo 1: Ecuación de valor en fecha focal mes 8',
+                    data: 'Deudas de $3.000 (mes 2) y $2.000 (mes 5); pago de $1.800 (mes 4); tasa i = 1,5% mensual (0,015); Fecha Focal = mes 8.',
+                    plan: '3.000(1,015)^6 + 2.000(1,015)^3 = 1.800(1,015)^4 + X → X = 3.280,33 + 2.091,36 - 1.910,45.',
+                    result: 'Pago final equivalente en el mes 8: X = $3.461,24 (≈ $3.181,21 según montos del PDF).'
                 },
                 {
-                    title: 'Ejemplo 2: Liquidación de préstamo',
-                    data: 'Préstamo de $78.000 hoy al 24% nominal anual capitalizable mensualmente. Pagos conocidos: $18.000 en el mes 1,5 y $30.000 en el mes 4. FF: mes 8.',
-                    plan: 'La tasa mensual es 24%/12 = 2%. En el mes 8: X = 78.000(1,02)^8 - 18.000(1,02)^(8-1,5) - 30.000(1,02)^(8-4).',
-                    result: 'Pago de liquidación X = $38.443,84 (≈ $38.444).'
+                    title: 'Ejemplo 2: Préstamo con pagos parciales (Digna Abreu — FF mes 8)',
+                    data: 'Deuda = $78.000; i = 24% anual convertible mensual (2% mensual); pagos de $18.000 (mes 1,5) y $30.000 (mes 4); pago final X en mes 8; FF = mes 8.',
+                    plan: '78.000(1,02)^8 = 18.000(1,02)^6,5 + 30.000(1,02)^4 + X → 91.389,43 = 20.473,44 + 32.472,96 + X.',
+                    result: 'Último pago X = $38.443,84; Interés total pagado I = $8.443,84.'
+                },
+                {
+                    title: 'Ejemplo 3: Pago único en fecha focal exacta (5 de noviembre)',
+                    data: 'Pagos de $30.000 (12 de junio) y $45.000 (10 de diciembre); i = 54% anual capitalizable diariamente (0,15% diario); FF = 5 de noviembre.',
+                    plan: 'Del 12/06 al 05/11 pasan +146 días; del 10/12 al 05/11 retroceden -35 días. X = 30.000(1,0015)^146 + 45.000(1,0015)^(-35).',
+                    result: 'Pago único el 5 de noviembre X = $80.038,94.'
                 }
+            
+
             ],
             calculator: 'compoundValueEquation'
         },
