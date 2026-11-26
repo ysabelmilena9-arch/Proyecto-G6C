@@ -38,6 +38,12 @@
                     data: 'I = $15.000; i = 12% anual (0,12); n = 10 meses = 10/12 año.',
                     plan: 'Despejamos capital: C = I / (i · n) = 15.000 / (0,12 · 10/12) = 15.000 / 0,10.',
                     result: 'Capital requerido C = $150.000.'
+                },
+                {
+                    title: 'Ejercicio en clases: Cálculo del plazo (n)',
+                    data: 'C = $85.000; I = $35.700; tasa anual i = 21% (0,21).',
+                    plan: 'n = I / (C · i) = 35.700 / (85.000 · 0,21) = 35.700 / 17.850.',
+                    result: 'Tiempo invertido n = 2 años.'
                 }
             ],
             calculator: 'simple'
@@ -56,7 +62,21 @@
                     data: 'F = $30.000; d = 35% anual; n = 8 meses = 8/12 años.',
                     plan: 'D = F * d * n = $7.000. El capital líquido es P = F - D = $23.000. La tasa real es i = d/(1 - n*d).',
                     result: 'Descuento D = $7.000; capital líquido P = $23.000; tasa real equivalente i = 45,65%.'
+                },
+                {
+                    title: 'Ejemplo: Valor presente y descuento racional simple',
+                    data: 'F = $1.100 dentro de n = 1 año; tasa simple i = 10% anual (0,10).',
+                    plan: 'VP = F / (1 + i · n) = 1.100 / 1,10 = $1.000; D = F - VP = 1.100 - 1.000.',
+                    result: 'Valor presente VP = $1.000; Descuento racional D = $100.'
+                },
+                {
+                    title: 'Ejercicio en clase: Valor presente a 9 meses',
+                    data: 'M = $1.500 con vencimiento en n = 9 meses (9/12 año); i = 6% anual (0,06).',
+                    plan: 'C = M / (1 + i · n) = 1.500 / (1 + 0,06 · 9/12) = 1.500 / 1,045.',
+                    result: 'Valor presente C = $1.435,41.'
                 }
+
+
             ],
             calculator: 'discount'
         },
