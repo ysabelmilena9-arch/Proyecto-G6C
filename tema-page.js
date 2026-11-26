@@ -146,11 +146,12 @@
             formulas: ['M = C(1 + i/p)<sup>n*p</sup>', 'C = M / (1 + i/p)<sup>n*p</sup>'],
             examples: [
                 {
-                    title: 'Ejemplo 1: Monto compuesto',
-                    data: 'C = $65.000; i = 10% nominal anual; capitalización semestral p = 2; n = 3 años.',
-                    plan: 'M = C(1 + i/p)^(n*p) = 65.000(1 + 0,10/2)^(3*2) = $87.106,22.',
-                    result: 'Monto compuesto M ≈ $87.106.'
+                 title: 'Ejemplo 1: Monto compuesto',
+                 data: 'C = $65.000; i = 20% nominal anual; capitalización semestral p = 2; n = 4 años (np = 8 semestres).',
+                 plan: 'M = C(1 + i/p)^(n*p) = 65.000(1 + 0,20/2)^(4*2) = 65.000(1,10)^8.',
+                 result: 'Monto compuesto acumulado M = $139.333,27.'
                 },
+
                 {
                     title: 'Ejemplo 2: Capital compuesto',
                     data: 'M = $40.000; i = 12,69% nominal anual; capitalización bimestral p = 6; n = 10 meses = 10/12 años.',
@@ -167,14 +168,25 @@
             image: 'interes.jpg',
             imageAlt: 'Ilustración relacionada con tasas de interés',
             imageCaption: 'Las tasas equivalentes producen el mismo resultado financiero en el período de comparación.',
-            formulas: ['(1 + i₁/p₁)<sup>p₁</sup> = (1 + i₂/p₂)<sup>p₂</sup>'],
+            formulas: [
+           '(1 + i₁/p₁)^p₁ = (1 + i₂/p₂)^p₂',
+           'i_ef = (1 + j/p)^p - 1'
+       ],
+
             examples: [
                 {
                     title: 'Ejemplo: Tasas nominales equivalentes',
                     data: 'i₂ = 12,96% nominal anual capitalizable mensualmente (p₂ = 12). Se busca i₁ con capitalización semestral (p₁ = 2).',
                     plan: 'Igualar las tasas efectivas anuales: (1 + i₁/p₁)^p₁ = (1 + i₂/p₂)^p₂; despejar i₁.',
                     result: 'Tasa nominal anual equivalente i₁ = 13,31%, capitalizable semestralmente.'
-                }
+                },
+               {
+               title: 'Ejemplo 2: Tasa de interés efectiva anual',
+               data: 'Tasa nominal j = 15% anual (0,15) con capitalización: a) trimestral (p = 4), b) mensual (p = 12) y c) diaria (p = 365).',
+               plan: 'i_ef = (1 + j/p)^p - 1 → a) (1 + 0,15/4)^4 - 1; b) (1 + 0,15/12)^12 - 1; c) (1 + 0,15/365)^365 - 1.',
+               result: 'a) 15,865% trimestral; b) 16,075% mensual; c) 16,180% diaria.'
+               }
+
             ],
             calculator: 'rates'
         },
