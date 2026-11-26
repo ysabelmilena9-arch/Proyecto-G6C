@@ -222,19 +222,33 @@
             font-weight: bold;
         }
 
-        /* CAJAS DE INTEGRANTES GRANDES Y CON ANIMACIÓN FLUIDA */
+               /* CAJAS DE INTEGRANTES CON FOTO Y NOMBRE AL LADO */
         .integrante {
-            padding: 20px 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 16px 25px;
             margin: 16px 0;
             background: #ffffff;
             border-left: 8px solid #1e3a8a;
-            border-radius: 12px;
+            border-radius: 14px;
             font-size: 20px;
             font-weight: bold;
             color: #1e293b;
             box-shadow: 0 6px 15px rgba(0,0,0,0.06);
             transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
             text-align: left;
+        }
+
+        .integrante-foto {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #facc15;
+            box-shadow: 0 4px 10px rgba(30, 58, 138, 0.18);
+            flex-shrink: 0;
+            background: #e2e8f0;
         }
 
         .integrante:hover {
@@ -244,6 +258,7 @@
             box-shadow: 0 10px 25px rgba(30, 58, 138, 0.2);
             color: #1e3a8a;
         }
+
 
         /* CAJA DEL DOCENTE MEJORADA */
         .docente {
@@ -360,11 +375,26 @@
             <div class="grupo">GRUPO 6</div>
             <div class="curso">CURSO: 6SC — Computación en Línea</div>
 
-            <div class="integrante">Benavides Márquez Carlos Josué</div>
-            <div class="integrante">Farías Cevallos María Gabriela</div>
-            <div class="integrante">Macías Manzaba Ernesto Rubén</div>
-            <div class="integrante">Padilla Espinoza Jesús Alberto</div>
-            <div class="integrante">Pizarro Ordoñez Milena Isabel</div>
+                        <div class="integrante">
+                <img src="carlos.jpg" alt="Benavides Márquez Carlos Josué" class="integrante-foto">
+                <span>Benavides Márquez Carlos Josué</span>
+            </div>
+            <div class="integrante">
+                <img src="gabriela.jpg" alt="Farías Cevallos María Gabriela" class="integrante-foto">
+                <span>Farías Cevallos María Gabriela</span>
+            </div>
+            <div class="integrante">
+                <img src="ernesto.jpg" alt="Macías Manzaba Ernesto Rubén" class="integrante-foto">
+                <span>Macías Manzaba Ernesto Rubén</span>
+            </div>
+            <div class="integrante">
+                <img src="jesus.jpg" alt="Padilla Espinoza Jesús Alberto" class="integrante-foto">
+                <span>Padilla Espinoza Jesús Alberto</span>
+            </div>
+            <div class="integrante">
+                <img src="milena.jpg" alt="Pizarro Ordoñez Milena Isabel" class="integrante-foto">
+                <span>Pizarro Ordoñez Milena Isabel</span>
+            </div>
 
             <div class="docente">
                 <h3>Docente de la Asignatura</h3>
