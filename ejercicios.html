@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UAE - Ejercicios e Integración de Hoja de Cálculo</title>
+    <!-- Fuente elegante UAE -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        /* FONDO GRIS ELEGANTE */
+        body {
+            background: linear-gradient(135deg, #cbd5e1 0%, #94a3b8 50%, #64748b 100%);
+            background-size: 300% 300%;
+            animation: gradientBG 12s ease infinite;
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* FRANJA SUPERIOR */
+        .header-top {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-brand img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            padding: 2px;
+            object-fit: cover;
+            box-shadow: 0 0 15px rgba(250, 204, 21, 0.5);
+            cursor: pointer;
+        }
+
+        .header-brand span {
+            font-family: 'Cinzel', serif;
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            color: #facc15;
+            text-shadow: 0 2px 10px rgba(250, 204, 21, 0.6);
+        }
+
+        /* BOTÓN MENÚ HAMBURGUESA */
+        .hamburger-btn {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 22px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .hamburger-btn span {
+            width: 100%;
+            height: 4px;
+            background-color: #facc15;
+            border-radius: 4px;
+        }
+
+        /* MENÚ DESPLEGABLE */
+        .nav-menu-container {
+            display: none;
+            background: rgba(30, 58, 138, 0.98);
+            backdrop-filter: blur(12px);
+            width: 100%;
+            position: fixed;
+            top: 80px;
+            left: 0;
+            z-index: 999;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border-bottom: 4px solid #facc15;
+        }
+
+        .nav-menu-container.active { display: block; }
+
+        .nav-links {
+            list-style: none;
+            padding: 10px 0;
+            margin: 0;
+        }
+
+        .nav-links li a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            font-weight: bold;
+            font-size: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-links li a:hover, .nav-links li a.active {
+            background: #172554;
+            color: #facc15;
+            padding-left: 40px;
+        }
+
+        /* TÍTULO PRINCIPAL */
+        .titulo-seccion {
+            text-align: center;
+            padding: 25px 20px 15px;
+        }
+
+        .titulo-seccion h1 {
+            color: #0f172a;
+            font-size: 34px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+       /* CONTENEDOR PRINCIPAL CENTRADO */
+        .main-container {
+            width: 96% !important;
+            max-width: 1800px !important;
+            margin: 0 auto !important;
+            padding: 0 15px 40px !important;
+        }
+
+        /* MARCO DEL EXCEL IMPONENTE Y ANCHO */
+        .excel-card {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+            border: 4px solid #1e3a8a;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .excel-card-header {
+            background: #1e3a8a;
+            color: #facc15;
+            padding: 12px 20px;
+            font-weight: bold;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .week-tabs {
+            display: grids;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 12px;
+            margin: 0 0 18px;
+        }
+
+        .week-tab {
+            background: rgba(255, 255, 255, 0.96);
+            border: 0;
+            border-left: 6px solid #1e3a8a;
+            border-radius: 10px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
+            color: #1e3a8a;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.4;
+            min-height: 64px;
+            padding: 12px;
+            transition: all 0.25s ease;
+        }
+
+        .week-tab:hover,
+        .week-tab.active {
+            background: #1e3a8a;
+            border-left-color: #facc15;
+            color: #facc15;
+            transform: translateY(-2px);
+        }
+
+        .week-tab:focus-visible {
+            outline: 3px solid #d4af37;
+            outline-offset: 2px;
+        }
+
+        .sheet-notice {
+            display: none;
+            background: #fffbeb;
+            border-top: 1px solid #fde68a;
+            color: #78350f;
+            line-height: 1.5;
+            padding: 12px 18px;
+        }
+
+        .sheet-notice.active { display: block; }
+
+        .financial-calculator {
+            background: rgba(255, 255, 255, 0.96);
+            border-left: 8px solid #1e3a8a;
+            border-radius: 18px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            margin-top: 32px;
+            padding: 30px;
+        }
+
+        .calculator-heading {
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .calculator-intro {
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+
+        #calculator-notice[hidden] { display: none; }
+
+        .calc-panel { display: none; }
+        .calc-panel.active { display: block; }
+
+        .calc-panel h3 {
+            color: #1e3a8a;
+            margin-bottom: 16px;
+        }
+
+        .weekly-calc-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-left: 6px solid #1e3a8a;
+            border-radius: 12px;
+            margin: 18px 0;
+            padding: 22px;
+        }
+
+        .weekly-calc-card h3 { margin-bottom: 18px; }
+
+        .calc-fields {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .calc-field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .calc-field label {
+            color: #1e3a8a;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .calc-field input,
+        .calc-field select,
+        .flow-row input,
+        .flow-row select {
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            color: #1e293b;
+            font-size: 15px;
+            min-height: 42px;
+            padding: 9px 11px;
+            width: 100%;
+        }
+
+        .calc-field input:focus,
+        .calc-field select:focus,
+        .flow-row input:focus,
+        .flow-row select:focus {
+            border-color: #1e3a8a;
+            outline: 3px solid rgba(30, 58, 138, 0.13);
+        }
+
+        .calc-button {
+            background: linear-gradient(135deg, #1e3a8a, #0f172a);
+            border: 2px solid #facc15;
+            border-radius: 10px;
+            color: #facc15;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 800;
+            margin: 0 0 20px;
+            padding: 13px 20px;
+        }
+
+        .calc-output {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-left: 6px solid #1e3a8a;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .calc-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .calc-result-item {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            padding: 14px;
+        }
+
+        .calc-result-item span {
+            color: #64748b;
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .calc-result-item strong {
+            color: #1e3a8a;
+            font-size: 22px;
+        }
+
+        .calc-error {
+            color: #b91c1c;
+            font-weight: 700;
+            margin-top: 12px;
+        }
+
+        .flow-list {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .flow-row {
+            align-items: end;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            display: grid;
+            gap: 12px;
+            grid-template-columns: 1fr 1.2fr 1fr;
+            padding: 12px;
+        }
+
+        .flow-row label {
+            color: #1e3a8a;
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .excel-iframe-wrapper {
+            width: 100%;
+            height: 760px;
+            background: #ffffff;
+        }
+
+        .excel-iframe-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 4px solid #facc15;
+        }
+
+        .footer-logo {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: white;
+            padding: 2px;
+            margin-bottom: 8px;
+        }
+
+        .footer h2 { font-size: 18px; color: #facc15; margin: 0; }
+        .footer p { color: #94a3b8; font-size: 12px; margin-top: 3px; }
+
+        @media (max-width: 950px) {
+            .week-tabs { grid-template-columns: repeat(2, 1fr); }
+            .calc-fields { grid-template-columns: 1fr; }
+            .flow-row { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 520px) {
+            .week-tabs { grid-template-columns: 1fr; }
+            .excel-card-header { font-size: 15px; }
+        }
+    </style>
+    <link rel="stylesheet" href="site-chrome.css">
+</head>
+
+<body class="site-page site-pastel-page">
+
+    <!-- FRANJA SUPERIOR -->
+    <header class="header-top site-header site-header-primary">
+        <a class="header-brand" href="contenido.html" aria-label="Ir al contenido principal">
+            <img src="logo.jpg" alt="Logo UAE">
+            <span>UAE</span>
+        </a>
+        <nav class="site-nav" aria-label="Navegación principal">
+            <a href="contenido.html">Contenido</a>
+            <a href="ejercicios.html" class="active">Ejercicios</a>
+            <a href="integrantes.html">Integrantes</a>
+            <a href="index.html" class="site-nav-exit">Salir</a>
+        </nav>
+    </header>
+
+    <!-- TÍTULO -->
+    <div class="titulo-seccion">
+        <h1>EJERCICIOS Y HOJA DE CÁLCULO</h1>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="main-container">
+
+        <div class="week-tabs" role="group" aria-label="Seleccionar semana">
+            <button type="button" id="week-tab-1" class="week-tab active" aria-pressed="true" data-week="1" onclick="selectWeek(1)">Semana 1</button>
+            <button type="button" id="week-tab-2" class="week-tab" aria-pressed="false" data-week="2" onclick="selectWeek(2)">Semana 2</button>
+            <button type="button" id="week-tab-3" class="week-tab" aria-pressed="false" data-week="3" onclick="selectWeek(3)">Semana 3</button>
+            <button type="button" id="week-tab-4" class="week-tab" aria-pressed="false" data-week="4" onclick="selectWeek(4)">Semana 4</button>
+            <button type="button" id="week-tab-5" class="week-tab" aria-pressed="false" data-week="5" onclick="selectWeek(5)">Semana 5</button>
+            <button type="button" id="week-tab-6" class="week-tab" aria-pressed="false" data-week="6" onclick="selectWeek(6)">Semana 6</button>
+         </div>
+
+                       <!-- SUB-BOTONES EXCLUSIVOS PARA SEMANA 5 -->
+        <div id="subtabs-semana-5" style="display: none; gap: 12px; margin-bottom: 16px; justify-content: center;">
+            <button type="button" id="btn-sem5-tarea" class="week-tab active" style="min-height: 46px; padding: 10px 22px;" onclick="cambiarSubHoja5('tarea')">1. Tarea 3: Grupo 6 (9 Ejercicios)</button>
+            <button type="button" id="btn-sem5-practica" class="week-tab" style="min-height: 46px; padding: 10px 22px;" onclick="cambiarSubHoja5('practica')">2. Práctica Semana 5 (3 Ejercicios)</button>
+        </div>
+
+
+        <!--  VISOR DE EXCEL EN LÍNEA AMPLIO -->
+        <div class="excel-card" id="weekly-sheet-panel" role="region" aria-label="Visor de hoja de cálculo semanal">
+            <div class="excel-card-header">
+                <span> Hoja de Cálculo Interactiva (Google Sheets)</span>
+            </div>
+            <div class="excel-iframe-wrapper">
+                <iframe id="weekly-sheet" src="about:blank" title="Hoja de Cálculo de la semana seleccionada"></iframe>
+            </div>
+            <p id="sheet-notice" class="sheet-notice active" role="status" aria-live="polite">La hoja de cálculo de esta semana aún no está configurada.</p>
+        </div>
+
+        <section class="financial-calculator" id="calculadora-financiera" aria-labelledby="calculator-heading">
+            <h2 class="calculator-heading" id="calculator-heading">CALCULADORA FINANCIERA INTERACTIVA</h2>
+            <p class="calculator-intro">Los simuladores disponibles cambian al seleccionar la semana.</p>
+            <p class="calculator-intro" id="calculator-notice" role="status" aria-live="polite" hidden>No hay una calculadora interactiva configurada para esta semana.</p>
+
+            <section id="calc-week-3" class="calc-panel active" data-calc-week="3" aria-label="Calculadoras de la Semana 3">
+                <div class="weekly-calc-card">
+                    <h3>Interés Simple</h3>
+                    <div class="calc-fields">
+                        <div class="calc-field"><label for="simple-capital">Capital C ($)</label><input id="simple-capital" type="number" min="0" step="any" placeholder="Ingresa el capital"></div>
+                        <div class="calc-field"><label for="simple-rate">Tasa anual i (%)</label><input id="simple-rate" type="number" step="any" placeholder="Ingresa la tasa anual"></div>
+                        <div class="calc-field"><label for="simple-years">Tiempo n (años)</label><input id="simple-years" type="number" min="0" step="any" placeholder="Ingresa el tiempo en años"></div>
+                    </div>
+                    <button type="button" class="calc-button" onclick="calculateSimple()">Calcular interés y monto</button>
+                    <div class="calc-output" aria-live="polite">
+                        <div class="calc-results">
+                            <div class="calc-result-item"><span>Interés I</span><strong id="simple-interest-result">—</strong></div>
+                            <div class="calc-result-item"><span>Monto M</span><strong id="simple-amount-result">—</strong></div>
+                        </div>
+                    </div>
+                    <p id="simple-error" class="calc-error" role="alert" hidden>Completa los campos con valores válidos.</p>
+                </div>
+
+                <div class="weekly-calc-card">
+                    <h3>Descuento Simple</h3>
+                    <div class="calc-fields">
+                        <div class="calc-field"><label for="discount-face">Valor nominal F ($)</label><input id="discount-face" type="number" min="0" step="any" placeholder="Ingresa el valor nominal"></div>
+                        <div class="calc-field"><label for="discount-rate">Tasa de descuento d (%)</label><input id="discount-rate" type="number" min="0" step="any" placeholder="Ingresa la tasa de descuento"></div>
+                        <div class="calc-field"><label for="discount-years">Plazo n (años)</label><input id="discount-years" type="number" min="0" step="any" placeholder="Ingresa el plazo en años"></div>
+                    </div>
+                    <button type="button" class="calc-button" onclick="calculateDiscount()">Calcular descuento y valor líquido</button>
+                    <div class="calc-output" aria-live="polite">
+                        <div class="calc-results">
+                            <div class="calc-result-item"><span>Descuento D</span><strong id="discount-result">—</strong></div>
+                            <div class="calc-result-item"><span>Valor líquido P</span><strong id="discount-present-result">—</strong></div>
+                        </div>
+                    </div>
+                    <p id="discount-error" class="calc-error" role="alert" hidden>Completa los campos con valores válidos.</p>
+                </div>
+            </section>
+
+            <section id="calc-week-4" class="calc-panel" data-calc-week="4" aria-label="Calculadoras de la Semana 4">
+                <div class="weekly-calc-card">
+                    <h3>Monto Compuesto (M)</h3>
+                    <div class="calc-fields">
+                        <div class="calc-field"><label for="compound-capital">Capital C ($)</label><input id="compound-capital" type="number" min="0" step="any" placeholder="Ingresa el capital"></div>
+                        <div class="calc-field"><label for="compound-rate">Tasa anual i (%)</label><input id="compound-rate" type="number" step="any" placeholder="Ingresa la tasa anual"></div>
+                        <div class="calc-field"><label for="compound-frequency">Capitalizaciones p por año</label><input id="compound-frequency" type="number" min="1" step="1" placeholder="Ingresa p"></div>
+                        <div class="calc-field"><label for="compound-years">Plazo n (años)</label><input id="compound-years" type="number" min="0" step="any" placeholder="Ingresa los años"></div>
+                    </div>
+                    <button type="button" class="calc-button" onclick="calculateCompoundAmount()">Calcular M</button>
+                    <div class="calc-output" aria-live="polite"><div class="calc-results"><div class="calc-result-item"><span>Monto M</span><strong id="compound-amount-result">—</strong></div></div></div>
+                    <p id="compound-amount-error" class="calc-error" role="alert" hidden>Completa los campos con valores válidos.</p>
+                </div>
+
+                <div class="weekly-calc-card">
+                    <h3>Capital Compuesto (C)</h3>
+                    <div class="calc-fields">
+                        <div class="calc-field"><label for="compound-monto">Monto M ($)</label><input id="compound-monto" type="number" min="0" step="any" placeholder="Ingresa el monto"></div>
+                        <div class="calc-field"><label for="compound-capital-rate">Tasa anual i (%)</label><input id="compound-capital-rate" type="number" step="any" placeholder="Ingresa la tasa anual"></div>
+                        <div class="calc-field"><label for="compound-capital-frequency">Capitalizaciones p por año</label><input id="compound-capital-frequency" type="number" min="1" step="1" placeholder="Ingresa p"></div>
+                        <div class="calc-field"><label for="compound-capital-years">Plazo n (años)</label><input id="compound-capital-years" type="number" min="0" step="any" placeholder="Ingresa los años"></div>
+                    </div>
+                    <button type="button" class="calc-button" onclick="calculateCompoundCapital()">Calcular C</button>
+                    <div class="calc-output" aria-live="polite"><div class="calc-results"><div class="calc-result-item"><span>Capital C</span><strong id="compound-capital-result">—</strong></div></div></div>
+                    <p id="compound-capital-error" class="calc-error" role="alert" hidden>Completa los campos con valores válidos.</p>
+                </div>
+
+                <div class="weekly-calc-card">
+                    <h3>Tasas Equivalentes</h3>
+                    <div class="calc-fields">
+                        <div class="calc-field"><label for="rates-nominal">Tasa nominal anual de origen j (%)</label><input id="rates-nominal" type="number" step="any" placeholder="Ingresa la tasa nominal"></div>
+                        <div class="calc-field"><label for="rates-source-frequency">Capitalizaciones de origen p₁</label><input id="rates-source-frequency" type="number" min="1" step="1" placeholder="Ingresa p₁"></div>
+                        <div class="calc-field"><label for="rates-target-frequency">Capitalizaciones equivalentes p₂</label><input id="rates-target-frequency" type="number" min="1" step="1" placeholder="Ingresa p₂"></div>
+                    </div>
+                    <button type="button" class="calc-button" onclick="calculateRates()">Calcular tasas equivalentes</button>
+                    <div class="calc-output" aria-live="polite">
+                        <div class="calc-results">
+                            <div class="calc-result-item"><span>Tasa efectiva anual</span><strong id="rates-effective-result">—</strong></div>
+                            <div class="calc-result-item"><span>Tasa nominal anual equivalente</span><strong id="rates-equivalent-result">—</strong></div>
+                        </div>
+                    </div>
+                    <p id="rates-error" class="calc-error" role="alert" hidden>Completa los campos con valores válidos.</p>
+                </div>
+            </section>
+
+            <section id="calc-week-5" class="calc-panel" data-calc-week="5" aria-label="Calculadora de la Semana 5">
+                <div class="weekly-calc-card">
+                    <h3>Ecuación de Valor Equivalente</h3>
+                    <div class="calc-fields">
+                        <div class="calc-field"><label for="value-monthly-rate">Tasa mensual (%)</label><input id="value-monthly-rate" type="number" step="any" placeholder="Ingresa la tasa mensual"></div>
+                        <div class="calc-field"><label for="value-focal-month">Fecha focal (mes)</label><input id="value-focal-month" type="number" step="any" placeholder="Ingresa el mes focal"></div>
+                    </div>
+                    <div class="flow-list">
+                        <div class="flow-row"><div><label for="flow-type-1">Flujo 1</label><select id="flow-type-1"><option value="debt">Obligación (+)</option><option value="payment">Pago (−)</option></select></div><div><label for="flow-amount-1">Monto ($)</label><input id="flow-amount-1" type="number" min="0" step="any" placeholder="Ingresa el monto"></div><div><label for="flow-month-1">Mes del flujo</label><input id="flow-month-1" type="number" step="any" placeholder="Ingresa el mes"></div></div>
+                        <div class="flow-row"><div><label for="flow-type-2">Flujo 2</label><select id="flow-type-2"><option value="debt">Obligación (+)</option><option value="payment">Pago (−)</option></select></div><div><label for="flow-amount-2">Monto ($)</label><input id="flow-amount-2" type="number" min="0" step="any" placeholder="Ingresa el monto"></div><div><label for="flow-month-2">Mes del flujo</label><input id="flow-month-2" type="number" step="any" placeholder="Ingresa el mes"></div></div>
+                        <div class="flow-row"><div><label for="flow-type-3">Flujo 3</label><select id="flow-type-3"><option value="debt">Obligación (+)</option><option value="payment">Pago (−)</option></select></div><div><label for="flow-amount-3">Monto ($)</label><input id="flow-amount-3" type="number" min="0" step="any" placeholder="Ingresa el monto"></div><div><label for="flow-month-3">Mes del flujo</label><input id="flow-month-3" type="number" step="any" placeholder="Ingresa el mes"></div></div>
+                        <div class="flow-row"><div><label for="flow-type-4">Flujo 4</label><select id="flow-type-4"><option value="debt">Obligación (+)</option><option value="payment">Pago (−)</option></select></div><div><label for="flow-amount-4">Monto ($)</label><input id="flow-amount-4" type="number" min="0" step="any" placeholder="Ingresa el monto"></div><div><label for="flow-month-4">Mes del flujo</label><input id="flow-month-4" type="number" step="any" placeholder="Ingresa el mes"></div></div>
+                        <div class="flow-row"><div><label for="flow-type-5">Flujo 5</label><select id="flow-type-5"><option value="debt">Obligación (+)</option><option value="payment">Pago (−)</option></select></div><div><label for="flow-amount-5">Monto ($)</label><input id="flow-amount-5" type="number" min="0" step="any" placeholder="Ingresa el monto"></div><div><label for="flow-month-5">Mes del flujo</label><input id="flow-month-5" type="number" step="any" placeholder="Ingresa el mes"></div></div>
+                        <div class="flow-row"><div><label for="flow-type-6">Flujo 6</label><select id="flow-type-6"><option value="debt">Obligación (+)</option><option value="payment">Pago (−)</option></select></div><div><label for="flow-amount-6">Monto ($)</label><input id="flow-amount-6" type="number" min="0" step="any" placeholder="Ingresa el monto"></div><div><label for="flow-month-6">Mes del flujo</label><input id="flow-month-6" type="number" step="any" placeholder="Ingresa el mes"></div></div>
+                    </div>
+                    <button type="button" class="calc-button" onclick="calculateValueEquation()">Calcular valor equivalente</button>
+                    <div class="calc-output" aria-live="polite"><div class="calc-results"><div class="calc-result-item"><span>Saldo en fecha focal</span><strong id="value-result">—</strong></div></div></div>
+                    <p id="value-error" class="calc-error" role="alert" hidden>Completa los campos y registra al menos un flujo válido.</p>
+                </div>
+            </section>
+
+            <section id="calc-week-6" class="calc-panel" data-calc-week="6" aria-label="Calculadora de la Semana 6">
+                <div class="weekly-calc-card">
+                    <h3>Anualidades Ordinaria y Anticipada</h3>
+                    <div class="calc-fields">
+                        <div class="calc-field"><label for="annuity-rent">Renta R ($)</label><input id="annuity-rent" type="number" min="0" step="any" placeholder="Ingresa la renta"></div>
+                        <div class="calc-field"><label for="annuity-rate">Tasa anual i (%)</label><input id="annuity-rate" type="number" step="any" placeholder="Ingresa la tasa anual"></div>
+                        <div class="calc-field"><label for="annuity-frequency">Capitalizaciones p por año</label><input id="annuity-frequency" type="number" min="1" step="1" placeholder="Ingresa p"></div>
+                        <div class="calc-field"><label for="annuity-years">Plazo n (años)</label><input id="annuity-years" type="number" min="0" step="any" placeholder="Ingresa los años"></div>
+                    </div>
+                    <button type="button" class="calc-button" onclick="calculateAnnuities()">Calcular M y C</button>
+                    <div class="calc-output" aria-live="polite">
+                        <div class="calc-results">
+                            <div class="calc-result-item"><span>Monto M (ordinaria)</span><strong id="annuity-ordinary-amount">—</strong></div>
+                            <div class="calc-result-item"><span>Valor presente C (ordinaria)</span><strong id="annuity-ordinary-present">—</strong></div>
+                            <div class="calc-result-item"><span>Monto M (anticipada)</span><strong id="annuity-due-amount">—</strong></div>
+                            <div class="calc-result-item"><span>Valor presente C (anticipada)</span><strong id="annuity-due-present">—</strong></div>
+                        </div>
+                    </div>
+                    <p id="annuity-error" class="calc-error" role="alert" hidden>Completa los campos con valores válidos.</p>
+                </div>
+            </section>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer site-footer">
+        <div class="footer-top">
+            <img src="logo.jpg" class="footer-logo" alt="Logo UAE">
+            <div class="footer-text">
+                <h2>UNIVERSIDAD AGRARIA DEL ECUADOR</h2>
+                <p>Carrera: Ciencias de la Computación - Modalidad en Línea | Asignatura: Ingeniería Económica - Período Académico 2026 - 2027</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="site-chrome.js"></script>
+    <script>
+        const URLS_SEMANA_5 = {
+            tarea: "https://docs.google.com/spreadsheets/d/1YYhQfjZrpwmcFVOaCT_yJ9WN3tMZ6VEdfiJguOPqtiw/edit?usp=sharing",
+            practica: "https://docs.google.com/spreadsheets/d/1MWV39pPtiLYLtI5b9P4OkOnbr7Nol-CjjQSiKLFLI_M/edit?usp=sharing"
+        };
+
+        const URLS_HOJAS_SEMANA = {
+            1: "https://docs.google.com/spreadsheets/d/14_UPcYYmOdnDADJ1gKiT4Voyu3v0DxuPmLU4l8r6LcU/edit?usp=sharing",
+            2: "https://docs.google.com/spreadsheets/d/1yfrvomGkh4N5VYvBb0ssOC3Ve64X-5SEcGL28WX4lPA/edit?usp=sharing",
+            3: "https://docs.google.com/spreadsheets/d/1VztohiHJqFsUg3jv6KXjUYvHqB_9xSrQ/edit?usp=sharing&ouid=103321058836885527977&rtpof=true&sd=true",
+            4: "https://docs.google.com/spreadsheets/d/1-ACvbFci8hkxIWNDd5Zhw1Qn_S4BqKpLb1B0rVm_ZBg/edit?usp=sharing",
+            5: "https://docs.google.com/spreadsheets/d/1YYhQfjZrpwmcFVOaCT_yJ9WN3tMZ6VEdfiJguOPqtiw/edit?usp=sharing",
+            6: "https://docs.google.com/spreadsheets/d/1u4UZHVn6EVPdVoX8y2boXM8qThqNMUBVyDNNKprO4hs/edit?usp=sharing"
+        };
+        const CALCULATOR_WEEK_BY_SHEET_WEEK = {
+            1: 3,
+            2: 3,
+            3: 3,
+            4: 4,
+            5: 5,
+            6: 6
+        };
+
+       function cambiarSubHoja5(tipo) {
+            const btnTarea = document.getElementById('btn-sem5-tarea');
+            const btnPractica = document.getElementById('btn-sem5-practica');
+            btnTarea.classList.toggle('active', tipo === 'tarea');
+            btnPractica.classList.toggle('active', tipo === 'practica');
+
+            const sheetFrame = document.getElementById('weekly-sheet');
+            sheetFrame.src = URLS_SEMANA_5[tipo];
+            sheetFrame.title = tipo === 'tarea'
+                ? 'Tarea 3 Semana 5 (9 Ejercicios)'
+                : 'Práctica Semana 5 (3 Ejercicios)';
+        }
+
+        function selectWeek(week) {
+            document.querySelectorAll('.week-tab[data-week]').forEach(tab => {
+                const isSelected = Number(tab.dataset.week) === week;
+                tab.classList.toggle('active', isSelected);
+                tab.setAttribute('aria-pressed', String(isSelected));
+            });
+
+            // Mostrar sub-botones solo cuando esté activa la Semana 5
+            const subtabs5 = document.getElementById('subtabs-semana-5');
+            if (subtabs5) {
+                subtabs5.style.display = (week === 5) ? 'flex' : 'none';
+            }
+
+            document.getElementById('weekly-sheet-panel').setAttribute('aria-label', 'Visor de hoja de cálculo de la Semana ' + week);
+            const calculatorWeek = CALCULATOR_WEEK_BY_SHEET_WEEK[week];
+            const calculatorPanel = calculatorWeek === undefined
+                ? null
+                : document.querySelector('[data-calc-week="' + calculatorWeek + '"]');
+            document.querySelectorAll('.calc-panel').forEach(panel => {
+                panel.classList.toggle('active', panel === calculatorPanel);
+            });
+            document.getElementById('calculator-notice').hidden = Boolean(calculatorPanel);
+            if (calculatorPanel) calculatorPanel.setAttribute('aria-label', 'Calculadoras relacionadas con la Semana ' + week);
+
+            const sheetUrl = URLS_HOJAS_SEMANA[week];
+            const sheetFrame = document.getElementById('weekly-sheet');
+            const sheetNotice = document.getElementById('sheet-notice');
+            if (typeof sheetUrl === 'string' && /^https?:\/\//i.test(sheetUrl)) {
+                sheetFrame.src = sheetUrl;
+                sheetFrame.title = 'Hoja de Cálculo de la Semana ' + week;
+                sheetNotice.classList.remove('active');
+                if (week === 5) cambiarSubHoja5('tarea');
+            } else {
+                sheetFrame.src = 'about:blank';
+                sheetFrame.title = 'Hoja de Cálculo de la Semana ' + week;
+                sheetNotice.textContent = 'La hoja de cálculo de la Semana ' + week + ' aún no está configurada.';
+                sheetNotice.classList.add('active');
+            }
+        }
+
+        function readCalcNumber(id) {
+            const value = document.getElementById(id).value.trim();
+            return value === '' ? NaN : Number(value);
+        }
+
+        function formatMoney(value) {
+            return new Intl.NumberFormat('es-EC', {
+                style: 'currency',
+                currency: 'USD',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(value);
+        }
+
+        function formatPercent(value) {
+            return (value * 100).toLocaleString('es-EC', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }) + '%';
+        }
+
+        function setCalcError(errorId, resultIds) {
+            resultIds.forEach(id => {
+                document.getElementById(id).textContent = '—';
+            });
+            document.getElementById(errorId).hidden = false;
+        }
+
+        function clearCalcError(errorId) {
+            document.getElementById(errorId).hidden = true;
+        }
+
+        function calculateSimple() {
+            const capital = readCalcNumber('simple-capital');
+            const annualRate = readCalcNumber('simple-rate') / 100;
+            const years = readCalcNumber('simple-years');
+            const resultIds = ['simple-interest-result', 'simple-amount-result'];
+            if (![capital, annualRate, years].every(Number.isFinite) || capital < 0 || years < 0) {
+                setCalcError('simple-error', resultIds);
+                return;
+            }
+
+            const interest = capital * annualRate * years;
+            const amount = capital + interest;
+            if (![interest, amount].every(Number.isFinite)) {
+                setCalcError('simple-error', resultIds);
+                return;
+            }
+            clearCalcError('simple-error');
+            document.getElementById('simple-interest-result').textContent = formatMoney(interest);
+            document.getElementById('simple-amount-result').textContent = formatMoney(amount);
+        }
+
+        function calculateDiscount() {
+            const faceValue = readCalcNumber('discount-face');
+            const discountRate = readCalcNumber('discount-rate') / 100;
+            const years = readCalcNumber('discount-years');
+            const denominator = 1 - discountRate * years;
+            const resultIds = ['discount-result', 'discount-present-result'];
+            if (![faceValue, discountRate, years].every(Number.isFinite)
+                || faceValue < 0 || discountRate < 0 || years < 0 || denominator < 0) {
+                setCalcError('discount-error', resultIds);
+                return;
+            }
+
+            const discount = faceValue * discountRate * years;
+            const presentValue = faceValue - discount;
+            if (![discount, presentValue].every(Number.isFinite)) {
+                setCalcError('discount-error', resultIds);
+                return;
+            }
+            clearCalcError('discount-error');
+            document.getElementById('discount-result').textContent = formatMoney(discount);
+            document.getElementById('discount-present-result').textContent = formatMoney(presentValue);
+        }
+
+        function calculateCompoundAmount() {
+            const capital = readCalcNumber('compound-capital');
+            const annualRate = readCalcNumber('compound-rate') / 100;
+            const frequency = readCalcNumber('compound-frequency');
+            const years = readCalcNumber('compound-years');
+            const factor = 1 + annualRate / frequency;
+            const resultIds = ['compound-amount-result'];
+            if (![capital, annualRate, frequency, years].every(Number.isFinite)
+                || capital < 0 || !Number.isInteger(frequency) || frequency <= 0 || years < 0 || factor <= 0) {
+                setCalcError('compound-amount-error', resultIds);
+                return;
+            }
+
+            const amount = capital * Math.pow(factor, years * frequency);
+            if (!Number.isFinite(amount)) {
+                setCalcError('compound-amount-error', resultIds);
+                return;
+            }
+            clearCalcError('compound-amount-error');
+            document.getElementById('compound-amount-result').textContent = formatMoney(amount);
+        }
+
+        function calculateCompoundCapital() {
+            const amount = readCalcNumber('compound-monto');
+            const annualRate = readCalcNumber('compound-capital-rate') / 100;
+            const frequency = readCalcNumber('compound-capital-frequency');
+            const years = readCalcNumber('compound-capital-years');
+            const factor = 1 + annualRate / frequency;
+            const resultIds = ['compound-capital-result'];
+            if (![amount, annualRate, frequency, years].every(Number.isFinite)
+                || amount < 0 || !Number.isInteger(frequency) || frequency <= 0 || years < 0 || factor <= 0) {
+                setCalcError('compound-capital-error', resultIds);
+                return;
+            }
+
+            const capital = amount / Math.pow(factor, years * frequency);
+            if (!Number.isFinite(capital)) {
+                setCalcError('compound-capital-error', resultIds);
+                return;
+            }
+            clearCalcError('compound-capital-error');
+            document.getElementById('compound-capital-result').textContent = formatMoney(capital);
+        }
+
+        function calculateRates() {
+            const nominalRate = readCalcNumber('rates-nominal') / 100;
+            const sourceFrequency = readCalcNumber('rates-source-frequency');
+            const targetFrequency = readCalcNumber('rates-target-frequency');
+            const periodicFactor = 1 + nominalRate / sourceFrequency;
+            const resultIds = ['rates-effective-result', 'rates-equivalent-result'];
+            if (![nominalRate, sourceFrequency, targetFrequency].every(Number.isFinite)
+                || !Number.isInteger(sourceFrequency) || !Number.isInteger(targetFrequency)
+                || sourceFrequency <= 0 || targetFrequency <= 0 || periodicFactor <= 0) {
+                setCalcError('rates-error', resultIds);
+                return;
+            }
+
+            const effectiveRate = Math.pow(periodicFactor, sourceFrequency) - 1;
+            const equivalentNominalRate = targetFrequency
+                * (Math.pow(1 + effectiveRate, 1 / targetFrequency) - 1);
+            if (![effectiveRate, equivalentNominalRate].every(Number.isFinite)) {
+                setCalcError('rates-error', resultIds);
+                return;
+            }
+            clearCalcError('rates-error');
+            document.getElementById('rates-effective-result').textContent = formatPercent(effectiveRate);
+            document.getElementById('rates-equivalent-result').textContent = formatPercent(equivalentNominalRate);
+        }
+
+        function calculateValueEquation() {
+            const monthlyRate = readCalcNumber('value-monthly-rate') / 100;
+            const focalMonth = readCalcNumber('value-focal-month');
+            const factor = 1 + monthlyRate;
+            const resultIds = ['value-result'];
+            if (![monthlyRate, focalMonth].every(Number.isFinite) || factor <= 0) {
+                setCalcError('value-error', resultIds);
+                return;
+            }
+
+            let netBalance = 0;
+            let flowCount = 0;
+            for (let index = 1; index <= 6; index++) {
+                const amountInput = document.getElementById('flow-amount-' + index).value.trim();
+                const monthInput = document.getElementById('flow-month-' + index).value.trim();
+                if (amountInput === '' && monthInput === '') continue;
+                if (amountInput === '' || monthInput === '') {
+                    setCalcError('value-error', resultIds);
+                    return;
+                }
+
+                const amount = Number(amountInput);
+                const month = Number(monthInput);
+                if (!Number.isFinite(amount) || !Number.isFinite(month) || amount < 0) {
+                    setCalcError('value-error', resultIds);
+                    return;
+                }
+
+                const sign = document.getElementById('flow-type-' + index).value === 'debt' ? 1 : -1;
+                const equivalent = amount * Math.pow(factor, focalMonth - month);
+                if (!Number.isFinite(equivalent)) {
+                    setCalcError('value-error', resultIds);
+                    return;
+                }
+                netBalance += sign * equivalent;
+                flowCount++;
+            }
+
+            if (flowCount === 0 || !Number.isFinite(netBalance)) {
+                setCalcError('value-error', resultIds);
+                return;
+            }
+            clearCalcError('value-error');
+            document.getElementById('value-result').textContent = formatMoney(netBalance);
+        }
+
+        function calculateAnnuities() {
+            const rent = readCalcNumber('annuity-rent');
+            const annualRate = readCalcNumber('annuity-rate') / 100;
+            const frequency = readCalcNumber('annuity-frequency');
+            const years = readCalcNumber('annuity-years');
+            const periodicRate = annualRate / frequency;
+            const factor = 1 + periodicRate;
+            const resultIds = [
+                'annuity-ordinary-amount', 'annuity-ordinary-present',
+                'annuity-due-amount', 'annuity-due-present'
+            ];
+            if (![rent, annualRate, frequency, years].every(Number.isFinite)
+                || rent < 0 || !Number.isInteger(frequency) || frequency <= 0 || years < 0 || factor <= 0) {
+                setCalcError('annuity-error', resultIds);
+                return;
+            }
+
+            const periods = years * frequency;
+            let ordinaryAmount;
+            let ordinaryPresent;
+            if (periodicRate === 0) {
+                ordinaryAmount = rent * periods;
+                ordinaryPresent = rent * periods;
+            } else {
+                ordinaryAmount = rent * (Math.pow(factor, periods) - 1) / periodicRate;
+                ordinaryPresent = rent * (1 - Math.pow(factor, -periods)) / periodicRate;
+            }
+            const dueAmount = ordinaryAmount * factor;
+            const duePresent = ordinaryPresent * factor;
+            const values = [ordinaryAmount, ordinaryPresent, dueAmount, duePresent];
+            if (!values.every(Number.isFinite)) {
+                setCalcError('annuity-error', resultIds);
+                return;
+            }
+
+            clearCalcError('annuity-error');
+            resultIds.forEach((id, index) => {
+                document.getElementById(id).textContent = formatMoney(values[index]);
+            });
+        }
+
+        selectWeek(1);
+    </script>
+</body>
+</html>

@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UAE - Contenido de Ingeniería Económica</title>
+    <!-- Fuente elegante para el texto UAE -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        /* FONDO GRIS ELEGANTE CON TRANSPARENCIA */
+        body {
+            background: linear-gradient(135deg, #cbd5e1 0%, #94a3b8 50%, #64748b 100%);
+            background-size: 300% 300%;
+            animation: gradientBG 12s ease infinite;
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* FRANJA SUPERIOR FIJA */
+        .header-top {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-brand img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: white;
+            padding: 2px;
+            object-fit: cover;
+            box-shadow: 0 0 15px rgba(250, 204, 21, 0.5);
+            transition: transform 0.4s ease;
+            cursor: pointer;
+        }
+
+        .header-brand img:hover {
+            transform: rotate(360deg);
+        }
+
+        .header-brand span {
+            font-family: 'Cinzel', serif;
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            color: #facc15;
+            text-shadow: 0 2px 10px rgba(250, 204, 21, 0.6);
+        }
+
+        /* BOTÓN MENÚ HAMBURGUESA */
+        .hamburger-btn {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 32px;
+            height: 24px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .hamburger-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .hamburger-btn span {
+            width: 100%;
+            height: 4px;
+            background-color: #facc15;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        /* MENÚ DESPLEGABLE AZUL MARÍTIMO */
+        .nav-menu-container {
+            display: none;
+            background: rgba(30, 58, 138, 0.98);
+            backdrop-filter: blur(12px);
+            width: 100%;
+            position: fixed;
+            top: 85px;
+            left: 0;
+            z-index: 999;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border-bottom: 4px solid #facc15;
+        }
+
+        .nav-menu-container.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .nav-links {
+            list-style: none;
+            padding: 10px 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-links li a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            font-weight: bold;
+            font-size: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .nav-links li a:hover,
+        .nav-links li a.active {
+            background: #172554;
+            color: #facc15;
+            padding-left: 45px;
+        }
+
+        .nav-links li a.btn-salir {
+            color: #fca5a5;
+            background: rgba(220, 38, 38, 0.15);
+        }
+
+        .nav-links li a.btn-salir:hover {
+            background: #dc2626;
+            color: white;
+        }
+
+        /* TÍTULO DE LA SECCIÓN */
+        .titulo-seccion {
+            text-align: center;
+            padding: 35px 20px 10px;
+        }
+
+        .titulo-seccion h1 {
+            color: #0f172a;
+            font-size: 40px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 10px rgba(255,255,255,0.6);
+        }
+
+        /* CONTENEDOR GENERAL ANCHO */
+        .container {
+            max-width: 1420px;
+            margin: auto;
+            padding: 10px 20px 40px;
+        }
+
+        /* --- CARRUSEL GRANDE AUTOMÁTICO (ARRIBA) --- */
+        .carrusel-grande-container {
+            width: 100%;
+            height: 620px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border: 3px solid #d4af37;
+            position: relative;
+            margin-bottom: 35px;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #ffffff;
+            padding: 15px;
+        }
+
+        .carrusel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(15, 23, 42, 0.6);
+            color: #facc15;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .carrusel-btn:hover {
+            background: #1e3a8a;
+            color: white;
+            transform: translateY(-50%) scale(1.15);
+        }
+
+        .btn-prev { left: 20px; }
+        .btn-next { right: 20px; }
+
+        .carrusel-dots {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: #1e3a8a;
+            width: 28px;
+            border-radius: 10px;
+        }
+
+        /* --- CUADROS HORIZONTALES EN FILA --- */
+        .cuadros-horizontales-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .modulo-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            padding: 25px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            border-left: 6px solid #1e3a8a;
+            border-top: 1px solid rgba(255,255,255,0.8);
+            outline: none;
+            border-right: none;
+            border-bottom: none;
+            width: 100%;
+        }
+
+        .modulo-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 18px 35px rgba(30, 58, 138, 0.25);
+            border-left-color: #facc15;
+            background: #ffffff;
+        }
+
+        /* Animación activa al presionar la tarjeta */
+        .modulo-card.active {
+            background: #1e3a8a;
+            border-left-color: #facc15;
+            transform: scale(0.98);
+            box-shadow: inset 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .modulo-card.active .modulo-card-title {
+            color: #facc15;
+        }
+
+        .modulo-card-title {
+            font-size: 16px;
+            color: #1e3a8a;
+            font-weight: bold;
+            line-height: 1.3;
+            transition: color 0.3s;
+        }
+
+        /* --- CONTENIDO DESPLEGABLE TIPO ACORDEÓN --- */
+        .acordeon-content-box {
+            display: none;
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 35px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border-top: 5px solid #1e3a8a;
+            margin-bottom: 20px;
+            animation: expandContent 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        @keyframes expandContent {
+            from { opacity: 0; transform: translateY(-15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .acordeon-content-box.active {
+            display: block;
+        }
+
+        .grid-desplegable {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .imagen-desplegable {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .imagen-desplegable:hover {
+            transform: scale(1.03);
+        }
+
+        .lista-puntos {
+            margin: 12px 0 0 20px;
+            color: #475569;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .unidad {
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid rgba(30, 58, 138, 0.12);
+            border-left: 8px solid #1e3a8a;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .unidad > summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 24px 28px;
+            background: #1e3a8a;
+            color: #facc15;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+        }
+
+        .unidad > summary::-webkit-details-marker { display: none; }
+
+        .unidad > summary::after {
+            content: "＋";
+            float: right;
+            color: #facc15;
+        }
+
+        .unidad[open] > summary::after { content: "−"; }
+
+        .unidad-contenido {
+            padding: 24px;
+        }
+
+        .subtemas-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .subtema-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-left: 6px solid #facc15;
+            border-radius: 12px;
+            color: #1e3a8a;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            font-size: 17px;
+            font-weight: 800;
+            min-height: 72px;
+            padding: 18px;
+            text-align: left;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .subtema-card:hover,
+        .subtema-card.active {
+            background: #1e3a8a;
+            color: #facc15;
+            border-left-color: #facc15;
+        }
+
+        .concepto-clave {
+            background: #eff6ff;
+            border-radius: 10px;
+            border-left: 4px solid #1e3a8a;
+            color: #334155;
+            line-height: 1.75;
+            padding: 14px 16px;
+            margin: 10px 0 16px;
+        }
+
+        .temario-titulo {
+            color: #0f172a;
+            font-size: 27px;
+            margin: 0 0 18px;
+            text-align: center;
+        }
+
+        .overview-card {
+            background: #ffffff;
+            border: 1px solid #d4af37;
+            border-left: 6px solid #d4af37;
+            border-radius: 14px;
+            box-shadow: 0 12px 28px rgba(11, 37, 69, 0.12);
+            color: #334155;
+            margin: 0 auto 32px;
+            padding: 28px 32px;
+        }
+
+        .overview-card h2 {
+            color: #0b2545;
+            font-size: 26px;
+            margin: 0 0 14px;
+        }
+
+        .overview-card > p {
+            line-height: 1.75;
+            margin: 0 0 20px;
+        }
+
+        .overview-card h3 {
+            color: #0b2545;
+            margin: 0 0 12px;
+        }
+
+        .overview-points {
+            display: grid;
+            gap: 14px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .overview-points li {
+            background: #f7f9fc;
+            border: 1px solid #e4d6aa;
+            border-radius: 12px;
+            line-height: 1.55;
+            padding: 16px;
+        }
+
+        .overview-points strong {
+            color: #0b2545;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .formula-box {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            border: 2px solid #facc15;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(30, 58, 138, 0.22);
+            color: #facc15;
+            font-size: 19px;
+            font-weight: 700;
+            line-height: 1.9;
+            margin: 14px 0;
+            overflow-wrap: anywhere;
+            padding: 18px 22px;
+            text-align: center;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+            margin-top: 60px;
+            border-top: 4px solid #facc15;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .footer-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            padding: 2px;
+            object-fit: cover;
+        }
+
+        .footer-text h2 { margin: 0; font-size: 20px; color: #facc15; }
+        .footer-text p { margin-top: 3px; color: #94a3b8; font-size: 13px; }
+
+        .footer-info {
+            color: #cbd5e1;
+            font-size: 13px;
+            border-top: 1px solid #334155;
+            padding-top: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 1024px) {
+            .cuadros-horizontales-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cuadros-horizontales-grid {
+                grid-template-columns: 1fr;
+            }
+            .subtemas-grid {
+                grid-template-columns: 1fr;
+            }
+            .grid-desplegable {
+                grid-template-columns: 1fr;
+            }
+            .carrusel-grande-container {
+                height: 420px;
+            }
+            .overview-card { padding: 22px; }
+            .overview-points { grid-template-columns: 1fr; }
+            .header-brand span { font-size: 24px; }
+            .titulo-seccion h1 { font-size: 28px; }
+        }
+
+        @media (max-width: 480px) {
+            .carrusel-grande-container { height: 320px; }
+        }
+    </style>
+    <link rel="stylesheet" href="site-chrome.css">
+</head>
+
+<body class="site-page site-pastel-page">
+
+    <!-- FRANJA SUPERIOR -->
+    <header class="header-top site-header site-header-primary">
+        <a class="header-brand" href="contenido.html" aria-label="Ir al contenido principal">
+            <img src="logo.jpg" alt="Logo UAE">
+            <span>UAE</span>
+        </a>
+        <nav class="site-nav" aria-label="Navegación principal">
+            <div class="site-nav-dropdown">
+                <div class="site-nav-dropdown-trigger">
+                    <a href="contenido.html" class="active">Contenido</a>
+                    <button class="site-nav-dropdown-toggle" type="button" aria-label="Mostrar temas" aria-haspopup="true" aria-expanded="false" aria-controls="topic-nav-list">▾</button>
+                </div>
+                <ul class="site-nav-dropdown-menu" id="topic-nav-list" hidden></ul>
+            </div>
+            <a href="integrantes.html">Integrantes</a>
+            <a href="index.html" class="site-nav-exit">Salir</a>
+        </nav>
+    </header>
+
+    <!-- TÍTULO DE LA PÁGINA -->
+    <div class="titulo-seccion">
+        <h1>INGENIERÍA ECONÓMICA</h1>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <main class="container">
+
+        <!-- CARRUSEL GRANDE AUTOMÁTICO (ARRIBA) -->
+        <section class="carrusel-grande-container" id="carrusel-slider">
+            <button class="carrusel-btn btn-prev" onclick="prevSlide()">❮</button>
+            <button class="carrusel-btn btn-next" onclick="nextSlide()">❯</button>
+
+            <div class="slide active">
+                <img src="banner1.jpg" alt="Banner 1">
+            </div>
+            <div class="slide">
+                <img src="banner2.jpg" alt="Banner 2">
+            </div>
+            <div class="slide">
+                <img src="banner3.jpg" alt="Banner 3">
+            </div>
+            <div class="slide">
+                <img src="banner4.jpg" alt="Banner 4">
+            </div>
+            <div class="slide">
+                <img src="banner5.jpg" alt="Banner 5">
+            </div>
+
+            <div class="carrusel-dots" id="carrusel-dots">
+                <span class="dot active" onclick="goToSlide(0)"></span>
+                <span class="dot" onclick="goToSlide(1)"></span>
+                <span class="dot" onclick="goToSlide(2)"></span>
+                <span class="dot" onclick="goToSlide(3)"></span>
+                <span class="dot" onclick="goToSlide(4)"></span>
+            </div>
+        </section>
+
+        <section class="overview-card" aria-labelledby="overview-title">
+            <h2 id="overview-title">¿Qué es la Ingeniería Económica?</h2>
+            <p>La Ingeniería Económica es la disciplina que formula, estima y evalúa los resultados económicos de las alternativas disponibles para llevar a cabo un propósito definido. Permite tomar decisiones financieras fundamentadas considerando el valor del dinero a través del tiempo, mediante el análisis de tasas de interés, equivalencias de capital, anualidades y gradientes.</p>
+            <h3>Importancia</h3>
+            <ul class="overview-points">
+                <li><strong>Evaluación de proyectos</strong>Compara costos y beneficios para valorar alternativas de inversión.</li>
+                <li><strong>Valor del dinero en el tiempo</strong>Considera cómo los intereses y los plazos afectan el valor de los recursos.</li>
+                <li><strong>Toma de decisiones óptimas</strong>Ayuda a elegir la alternativa más conveniente según los objetivos y recursos disponibles.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer site-footer">
+        <div class="footer-top">
+            <img src="logo.jpg" class="footer-logo" alt="Logo UAE">
+            <div class="footer-text">
+                <h2>UNIVERSIDAD AGRARIA DEL ECUADOR</h2>
+                <p>Carrera: Ciencias de la Computación - Modalidad en Línea | Asignatura: Ingeniería Económica - Período Académico 2026 - 2027</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="site-chrome.js"></script>
+    <script>
+        // LÓGICA DEL CARRUSEL AUTOMÁTICO
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        const totalSlides = slides.length;
+        let slideTimer;
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+
+            currentSlide = (index + totalSlides) % totalSlides;
+
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+            resetTimer();
+        }
+
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+            resetTimer();
+        }
+
+        function goToSlide(index) {
+            showSlide(index);
+            resetTimer();
+        }
+
+        function startTimer() {
+            slideTimer = setInterval(() => {
+                showSlide(currentSlide + 1);
+            }, 3000);
+        }
+
+        function resetTimer() {
+            clearInterval(slideTimer);
+            startTimer();
+        }
+
+        startTimer();
+    </script>
+</body>
+</html>
