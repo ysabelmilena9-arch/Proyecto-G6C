@@ -488,7 +488,7 @@
         }
 
         const resultLabelAttribute = resultLabel ? ` data-result-label="${escapeHtml(resultLabel)}"` : '';
-        return `<form class="topic-calculator" data-calculator="${type}"${resultLabelAttribute}><h3>Simulador Interactivo</h3><div class="topic-fields">${fields}</div><div class="topic-results" data-results aria-live="polite"></div><p class="topic-error" data-error role="alert" hidden>Revisa los datos ingresados.</p></form>`;
+return '';
     }
 
     const variables = topic.variables.map(([symbol, meaning]) =>
